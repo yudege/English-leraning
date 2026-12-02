@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html data-page-node-id="TeQ3AQJLQO7hLBCIIgKkgG" lang="zh-CN">
+<head data-page-node-id="WNpi9hFnaVY1lrFhNhla0f">
+<script data-page-node-id="8xA5xx4a9OhLX7zFpywxCY" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="uuBg6nA7YoAq3rwRGGKndf" charset="utf-8">
+<meta data-page-node-id="ne4StiJYQLMlWKxRPJPpKS" content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport">
+<meta data-page-node-id="tHJwZlBArT38d2geevyfGK" content="#faf7f2" name="theme-color">
+<title data-page-node-id="eQ0bVl2B4lLS1lKCdfEHlp" data-pnid-children="wrmRjlqrNqOHOazFvvv160">LexiLens · 点词读英文</title>
+<style data-page-node-id="nTu56YKYCrzCIwjDhbszDe" data-pnid-children="QcQofviLfpiHrbRon86wqC">
+  :root{
+    --paper:#faf7f2;
+    --card:#fffdfa;
+    --ink:#1a1c1e;
+    --ink-2:#3f464d;
+    --muted:#7b828a;
+    --line:#e8e2d8;
+    --accent:#0f766e;
+    --accent-ink:#0b5a54;
+    --accent-soft:#e6f4f1;
+    --hl:#ffe4a3;
+    --danger:#b42318;
+    --shadow-sm:0 1px 2px rgba(30,25,18,.05), 0 4px 14px rgba(30,25,18,.05);
+    --shadow-lg:0 18px 50px -12px rgba(30,25,18,.28), 0 2px 8px rgba(30,25,18,.06);
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    min-height:100vh;
+    background:
+      radial-gradient(1100px 520px at 12% -12%, #eaf6f2 0%, rgba(234,246,242,0) 62%),
+      radial-gradient(900px 480px at 100% 0%, #fdf2e4 0%, rgba(253,242,228,0) 58%),
+      var(--paper);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  button{font-family:inherit}
+
+  /* ---------- 顶栏 ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:40;
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:12px clamp(16px,4vw,28px);
+    background:rgba(250,247,242,.82);
+    -webkit-backdrop-filter:blur(14px) saturate(1.3);
+    backdrop-filter:blur(14px) saturate(1.3);
+    border-bottom:1px solid rgba(232,226,216,.85);
+  }
+  .brand{display:flex; align-items:center; gap:11px; min-width:0}
+  .logo{
+    width:38px;height:38px;border-radius:11px;flex:none;
+    display:grid;place-items:center;
+    background:linear-gradient(150deg,#12786f,#0a4f4a);
+    color:#fff;font-family:var(--serif);font-size:18px;letter-spacing:-.5px;
+    box-shadow:0 4px 12px -3px rgba(15,118,110,.6);
+  }
+  .brand-name{font-size:16px;font-weight:650;letter-spacing:-.01em;line-height:1.2}
+  .brand-sub{font-size:11.5px;color:var(--muted);line-height:1.4;margin-top:1px}
+  .top-actions{display:flex;align-items:center;gap:8px;flex:none}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);
+    padding:6px 11px;border-radius:999px;font-size:12px;cursor:pointer;
+    max-width:190px;transition:.15s;white-space:nowrap;overflow:hidden;
+  }
+  .pill:hover{border-color:#d6cec0;box-shadow:var(--shadow-sm)}
+  .pill .dot{width:6px;height:6px;border-radius:50%;background:#d97706;flex:none}
+  .pill.ok .dot{background:#16a34a}
+  .pill.warn .dot{background:#d97706}
+  #cfgPillText{overflow:hidden;text-overflow:ellipsis}
+
+  .btn{
+    appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);
+    border-radius:10px;padding:9px 15px;font-size:13.5px;font-weight:500;
+    cursor:pointer;transition:.15s;white-space:nowrap;
+  }
+  .btn:hover{border-color:#d6cec0;box-shadow:var(--shadow-sm);transform:translateY(-1px)}
+  .btn:active{transform:translateY(0)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 6px 16px -6px rgba(15,118,110,.7)}
+  .btn.primary:hover{background:var(--accent-ink);border-color:var(--accent-ink)}
+  .btn.ghost{background:transparent;border-color:transparent;color:var(--ink-2)}
+  .btn.ghost:hover{background:rgba(30,25,18,.05);box-shadow:none}
+  .btn.tiny{padding:6px 11px;font-size:12.5px;border-radius:8px}
+  .icon-btn{
+    appearance:none;border:0;background:transparent;color:var(--muted);
+    width:32px;height:32px;border-radius:8px;display:grid;place-items:center;cursor:pointer;flex:none;
+    transition:.15s;
+  }
+  .icon-btn:hover{background:rgba(30,25,18,.06);color:var(--ink)}
+  .linklike{
+    appearance:none;border:0;background:none;padding:6px;margin-top:14px;
+    color:var(--accent);font-size:13px;cursor:pointer;border-radius:8px;
+  }
+  .linklike:hover{background:var(--accent-soft)}
+
+  /* ---------- 布局 ---------- */
+  .wrap{max-width:720px;margin:0 auto;padding:0 clamp(16px,4vw,24px);transition:transform .28s cubic-bezier(.2,.7,.3,1)}
+  @media (min-width:1200px){
+    body.panel-open .wrap{transform:translateX(-190px)}
+  }
+
+  /* ---------- 上传区 ---------- */
+  .dropzone{
+    margin:clamp(26px,7vh,64px) 0 40px;
+    border:1.5px dashed #d9d1c4;border-radius:24px;
+    background:linear-gradient(180deg,#fffdfa,#fdf9f2);
+    padding:clamp(36px,7vw,64px) 24px;
+    text-align:center;
+    transition:.2s;
+    box-shadow:0 24px 60px -40px rgba(60,45,20,.5);
+  }
+  .dropzone.dragging{border-color:var(--accent);background:#f2fbf8;transform:scale(1.005)}
+  .dropzone .icon{
+    width:64px;height:64px;margin:0 auto 18px;border-radius:18px;
+    display:grid;place-items:center;color:#0f766e;
+    background:linear-gradient(160deg,#e8f6f2,#d7eee8);
+    box-shadow:inset 0 0 0 1px rgba(15,118,110,.12);
+  }
+  .dropzone h2{margin:0 0 8px;font-size:20px;font-weight:650;letter-spacing:-.01em}
+  .dropzone p{margin:0 0 22px;color:var(--muted);font-size:13.5px;line-height:1.7}
+  .tiny{font-size:12px;color:var(--muted);line-height:1.6}
+  .dropzone .tiny{margin:16px 0 0}
+
+  /* ---------- 三步说明 ---------- */
+  .steps{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+    margin:0 0 60px;
+  }
+  .step{
+    padding:16px 16px 15px;border-radius:14px;background:rgba(255,255,255,.55);
+    border:1px solid rgba(232,226,216,.9);
+  }
+  .step .num{font-size:11px;letter-spacing:.1em;color:#a99f8d;font-weight:600}
+  .step h3{margin:6px 0 4px;font-size:13.5px;font-weight:600;letter-spacing:-.005em}
+  .step p{margin:0;font-size:12px;line-height:1.65;color:var(--muted)}
+  @media (max-width:640px){
+    .steps{grid-template-columns:1fr;gap:8px;margin-bottom:40px}
+    .step{padding:12px 14px;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline}
+    .step .num{grid-row:span 2}
+    .step h3{margin:0}
+  }
+
+  /* ---------- 阅读区 ---------- */  .readbar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    margin:22px 0 0;
+  }
+  .readbar-meta{font-size:12.5px;color:var(--muted);letter-spacing:.01em}
+  .readbar-meta b{color:var(--ink-2);font-weight:600}
+  .readbar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .seg{display:inline-flex;background:#efeae1;border-radius:9px;padding:2px}
+  .seg-btn{
+    appearance:none;border:0;background:transparent;color:#6d6a63;
+    font-size:12.5px;padding:5px 11px;border-radius:7px;cursor:pointer;transition:.15s;
+  }
+  .seg-btn.is-on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(30,25,18,.12);font-weight:500}
+  .read-tip{margin:14px 2px 0;font-size:12.5px;color:var(--muted);text-align:center}
+
+  .progress-card{
+    display:flex;gap:18px;align-items:center;
+    margin-top:18px;padding:18px;
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow-sm);
+  }
+  .thumb{width:88px;height:88px;flex:none;border-radius:12px;overflow:hidden;background:#f0ece4;border:1px solid var(--line)}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .prog-main{flex:1;min-width:0}
+  .prog-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13.5px;color:var(--ink-2)}
+  #ocrPct{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px}
+  .bar{height:5px;border-radius:99px;background:#eee7dc;margin:10px 0 9px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#128b80,#0f766e);transition:width .28s ease}
+  .bar i.indet{animation:indet 1.25s ease-in-out infinite}
+  @keyframes indet{0%{transform:translateX(-110%)}100%{transform:translateX(340%)}}
+  .prog-hint{font-size:11.5px;color:var(--muted);line-height:1.6}
+  .prog-hint.err{color:var(--danger)}
+
+  .paper{
+    margin:16px 0 130px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:clamp(24px,4.4vw,40px);
+    box-shadow:0 1px 0 #fff inset, 0 26px 50px -38px rgba(60,45,20,.55);
+    font-family:var(--serif);
+    font-size:19px;
+    line-height:1.98;
+    color:#24272b;
+    animation:fadeUp .4s ease both;
+  }
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .para{margin:0;text-wrap:pretty}
+  .para + .para{margin-top:1.15em}
+
+  .w{
+    cursor:pointer;border-radius:5px;padding:1px 2px;margin:0 -1px;
+    transition:background .13s ease, box-shadow .13s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .w:hover{background:var(--accent-soft)}
+  .w.is-active{background:var(--hl);box-shadow:0 0 0 1px rgba(196,150,40,.35) inset}
+
+  /* ---------- 单词面板 ---------- */
+  .panel{
+    position:fixed;z-index:60;right:20px;bottom:20px;width:380px;
+    max-height:min(72vh,620px);
+    display:flex;flex-direction:column;
+    background:#fffefb;border:1px solid #e4ded3;border-radius:18px;
+    box-shadow:var(--shadow-lg);
+    overflow:hidden;
+    animation:panelIn .24s cubic-bezier(.2,.8,.3,1) both;
+  }
+  @keyframes panelIn{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
+  .panel-grip{display:none}
+  .panel-head{
+    display:flex;align-items:flex-start;gap:10px;
+    padding:16px 12px 10px 20px;
+    background:#fffefb;
+    border-bottom:1px solid transparent;
+  }
+  .panel-title{flex:1;min-width:0}
+  .panel-head h2{
+    margin:0;font-family:var(--serif);font-size:26px;font-weight:600;
+    letter-spacing:-.015em;line-height:1.25;word-break:break-word;
+  }
+  .panel-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:5px;min-height:18px}
+  .phonetic{font-size:13.5px;color:var(--muted);font-family:"SF Mono",ui-monospace,Menlo,monospace}
+  .chip{
+    font-size:11px;padding:2px 8px;border-radius:999px;
+    background:var(--accent-soft);color:var(--accent-ink);font-weight:500;letter-spacing:.02em;
+  }
+  .chip-soft{background:#f3efe7;color:#7a7061}
+  .panel-body{padding:2px 20px 18px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .sec{margin:14px 0}
+  .sec-label{font-size:11px;letter-spacing:.09em;color:#9a9388;margin-bottom:5px}
+  .t-strong{font-size:17px;font-weight:600;color:#141719;line-height:1.5}
+  .t-ctx{
+    background:var(--accent-soft);border-left:3px solid var(--accent);
+    padding:9px 12px;border-radius:0 10px 10px 0;
+    font-size:15px;line-height:1.75;color:#0c3b37;
+  }
+  .t-example{font-family:var(--serif);font-size:16.5px;line-height:1.7;color:#1e2226}
+  .t-sub{font-size:13.5px;line-height:1.75;color:#6f7680;margin-top:4px}
+  .panel-src{
+    margin-top:16px;padding-top:11px;border-top:1px dashed var(--line);
+    font-family:var(--serif);font-size:12.5px;line-height:1.72;color:#8b8578;
+  }
+  .panel-src mark{background:#fff0c4;color:#5d4a13;padding:0 1px;border-radius:2px}
+  .panel-foot{margin-top:10px;font-size:11px;color:#a8a29a;line-height:1.6}
+
+  .loading{display:flex;flex-direction:column;gap:10px;padding:6px 0 4px}
+  .loading-row{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--muted)}
+  .spinner{
+    width:14px;height:14px;border-radius:50%;flex:none;
+    border:2px solid rgba(15,118,110,.2);border-top-color:var(--accent);
+    animation:spin .7s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .sk{height:11px;border-radius:6px;background:linear-gradient(90deg,#f1ece3 25%,#f8f4ec 37%,#f1ece3 63%);background-size:400% 100%;animation:shimmer 1.4s ease infinite}
+  .sk.w70{width:70%}
+  .sk.w45{width:45%}
+  @keyframes shimmer{0%{background-position:100% 0}100%{background-position:0 0}}
+
+  .err-box{border:1px solid #f0d3cf;background:#fef5f4;border-radius:12px;padding:13px 14px}
+  .err-title{font-size:13.5px;font-weight:600;color:var(--danger);margin-bottom:5px}
+  .err-msg{font-size:12.5px;line-height:1.7;color:#8a4b45;word-break:break-word}
+  .err-actions{display:flex;gap:8px;margin-top:12px}
+  .err-detail{margin-top:10px;font-size:11px;color:#9b8a86}
+  .err-detail summary{cursor:pointer;color:#a17873}
+  .err-detail pre{white-space:pre-wrap;word-break:break-all;margin:6px 0 0;font-size:10.5px;line-height:1.5;max-height:120px;overflow:auto}
+
+  @media (max-width:1199px){
+    .panel{
+      left:50%;margin-left:-280px;right:auto;width:560px;
+      max-height:56vh;bottom:16px;
+    }
+  }
+  @media (max-width:640px){
+    .panel{
+      left:0;margin-left:0;right:0;bottom:0;width:100%;
+      max-height:56vh;border-radius:20px 20px 0 0;border-bottom:0;
+      padding-bottom:env(safe-area-inset-bottom);
+    }
+    .panel-grip{
+      display:block;width:38px;height:4px;border-radius:99px;background:#ded7cb;
+      margin:8px auto 0;cursor:pointer;
+    }
+    .panel-head{padding:10px 10px 8px 18px}
+    .panel-head h2{font-size:23px}
+    .panel-body{padding:0 18px 20px}
+    .brand-sub{display:none}
+    .pill{max-width:132px}
+    .paper{font-size:17.5px;line-height:1.95}
+  }
+
+  /* ---------- 设置弹层 ---------- */
+  .mask{
+    position:fixed;inset:0;z-index:80;
+    background:rgba(28,24,18,.34);
+    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+    display:grid;place-items:center;padding:18px;
+    animation:fadeIn .18s ease both;
+  }
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .sheet{
+    width:min(520px,100%);max-height:88vh;overflow:auto;
+    background:#fffdfa;border-radius:20px;
+    box-shadow:0 30px 80px -20px rgba(20,16,10,.5);
+    animation:sheetIn .22s cubic-bezier(.2,.8,.3,1) both;
+  }
+  @keyframes sheetIn{from{opacity:0;transform:translateY(10px) scale(.99)}to{opacity:1;transform:none}}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 6px 22px}
+  .sheet-head h2{margin:0;font-size:17px;font-weight:650;letter-spacing:-.01em}
+  .sheet-body{padding:8px 22px 18px}
+  .field{margin-bottom:15px}
+  .field label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-2);margin-bottom:6px}
+  .field input,.field select{
+    width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;
+    font-size:13.5px;font-family:inherit;color:var(--ink);background:#fff;outline:none;
+    transition:.15s;
+  }
+  .field input:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+  .field input::placeholder{color:#b7b0a4}
+  .hint{font-size:11.5px;color:var(--muted);line-height:1.65;margin:6px 0 0}
+  .key-row{display:flex;gap:8px}
+  .key-row input{flex:1}
+  .sheet-foot{
+    display:flex;align-items:center;gap:8px;
+    padding:14px 18px 18px;border-top:1px solid var(--line);background:#fffcf6;
+  }
+  .sheet-foot .grow{flex:1}
+  .test-result{margin-top:4px;font-size:12px;line-height:1.65;border-radius:10px;padding:9px 11px;word-break:break-word}
+  .test-result.ok{background:#eefaf2;color:#166534;border:1px solid #cdebd7}
+  .test-result.err{background:#fef4f3;color:#9b2c22;border:1px solid #f3d6d2}
+  .test-result.pending{background:#f6f4ef;color:#6f6a61;border:1px solid #e8e2d8}
+
+  /* ---------- toast ---------- */
+  #toast{
+    position:fixed;left:50%;bottom:30px;transform:translate(-50%,10px);
+    background:#22262a;color:#fff;padding:10px 16px;border-radius:11px;
+    font-size:13px;line-height:1.5;z-index:120;max-width:80vw;text-align:center;
+    opacity:0;pointer-events:none;transition:.22s ease;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body data-page-node-id="vCsqDmZqjqfkimB2tylgXc">
+
+<header data-page-node-id="x1iYvPOd9Drs4yKdnSJJX2" class="topbar">
+  <div data-page-node-id="XwgyfRJhuaNU8jQFOsXU60" class="brand">
+    <div data-page-node-id="2Rtib8UZX6bjjUEMtOyDVW" class="logo"><!--pnid:JPX3yxhfqzw2GyQHpEKz2D-->Aa</div>
+    <div data-page-node-id="psbLnDKC66NTIVNLS785S9" class="brand-text">
+      <div data-page-node-id="7FHbqbtFR5DKqGMu0n5Upb" class="brand-name"><!--pnid:yhx2DJ4MIXQSNW3szrGc6Y-->LexiLens</div>
+      <div data-page-node-id="VMMYmfvt9wT0hMN4cUNcvs" class="brand-sub"><!--pnid:v0ycnhyYmI479FgrWLgIIO-->拍照读英文 · 点词看讲解</div>
+    </div>
+  </div>
+  <div data-page-node-id="0cQp6TY497XEzOTNInvmy1" class="top-actions">
+    <button data-page-node-id="xZmQlh2eQVSiI7O6WisGEx" class="pill warn" id="cfgPill" title="API 设置" type="button">
+      <span data-page-node-id="34ZrmS0vUizqPjOgcSJCAR" class="dot"></span><span data-page-node-id="IYhsLTmGzCOLrozrLg6F53" id="cfgPillText"><!--pnid:FNjylibhI5LoYLVdwuMrqx-->未配置 API</span>
+    </button>
+    <button data-page-node-id="D5Z7ye9irL23Zv4VW3Or3L" class="btn ghost" id="btnSettings" type="button"><!--pnid:MMaIgQSMMyt1hgbhtkPD2B-->设置</button>
+  </div>
+</header>
+
+<main data-page-node-id="4ZEc4czForTHsA9pfH02Tr" class="wrap">
+  <!--pnid:2DW611eTIEHguZbKMhWban--><!-- 上传阶段 -->
+  <section data-page-node-id="CFUqoMeZv7uboLDsBlhvQG" id="uploadStage">
+    <div data-page-node-id="CFXVO7pWdbftQAlL3A5lcr" class="dropzone" id="dropZone">
+      <div data-page-node-id="aSinQsRdAAOK8t5XhAY3Do" class="icon">
+        <svg data-page-node-id="revO2A9po2wYReebgGh7EZ" fill="none" height="30" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24" width="30">
+          <rect data-page-node-id="l4qaOe2sUvPb0oBkxKuT81" height="18" rx="3" width="18" x="3" y="3"></rect>
+          <circle data-page-node-id="tF6HNuF6AY3CIOafgSCrfb" cx="8.5" cy="8.5" r="1.6"></circle>
+          <path data-page-node-id="7WcBXUSfjPJ5P2yLBeMULj" d="m21 15-4.5-4.5L7 21"></path>
+        </svg>
+      </div>
+      <h2 data-page-node-id="hUcCMOy0diT39sy7Uw7Qia"><!--pnid:8HIYhRrXM8NljY0zQhtm0E-->上传一张英文图片</h2>
+      <p data-page-node-id="4eKkA6XVfUTWYzqC7ZRPoa"><!--pnid:wP49kNThTVl8cQSna0NXBu-->教材、书页、菜单、截图都可以<br data-page-node-id="EVnZNZNYUNKbzHTt4GipI1"><!--pnid:CnQLASpt81lhzdYYFyPVLy-->文字在浏览器本地识别，图片不会上传到任何服务器</p>
+      <button data-page-node-id="ENK3HQmFz9tJwcTkizdC6I" class="btn primary" id="btnPick" type="button"><!--pnid:ZQV6ndj0eURriRnDTSjsCU-->选择图片</button>
+      <div data-page-node-id="XWmk3jkEBQ03abdtTfHD7P" class="tiny"><!--pnid:rllumJTmMYBOHG1IQMgyEg-->也可以把图片拖到这里，或按 Ctrl / ⌘ + V 粘贴截图</div>
+      <button data-page-node-id="gaz73cYkRdYwaDribllrEk" class="linklike" id="btnDemo" type="button"><!--pnid:jSyWooJ9ceWFXUwff5ZtX2-->没有图片？先用示例段落试试 →</button>
+      <input data-page-node-id="kovYlWXm6U0RcjA9tRAPED" accept="image/*" hidden id="fileInput" type="file">
+    </div>
+
+    <div data-page-node-id="CwCSWXvV6JJN6XsDrFHaZt" class="steps">
+      <div data-page-node-id="vx9Mz4BhiD0igSdXAkL3Cc" class="step">
+        <div data-page-node-id="6hlTSTydZ2QRTMGDL3hWTu" class="num"><!--pnid:lReROnL7lyOVIeTK6Lcav2-->01</div>
+        <h3 data-page-node-id="sJynoTS9dXLNmxGw38JaTg"><!--pnid:GyNxGgH29q9IVSyaev2vzM-->本地识别</h3>
+        <p data-page-node-id="dYLFMv64hM3A7ACmBTRzAa"><!--pnid:F71dqhgcozUi937whe5fcY-->OCR 在浏览器里运行，图片不会上传</p>
+      </div>
+      <div data-page-node-id="LSs8wg2QpSJjWNoRLxRUHy" class="step">
+        <div data-page-node-id="vX7nVbIFAV8T11091GTRRZ" class="num"><!--pnid:8TYm2OEFYQnRhiGkrcyhSR-->02</div>
+        <h3 data-page-node-id="n8ta7KieTxRlwh3am6HDA8"><!--pnid:pHXWvRLWxLf8kM4MmyOg1k-->点词即解</h3>
+        <p data-page-node-id="3B9CIALNgngQ7URD3UUI4u"><!--pnid:uba6omhkk5fX098p3uXgoV-->单词连同所在句子一起交给模型判断语境</p>
+      </div>
+      <div data-page-node-id="gn5mkKnJqUlRqpfkyWt0o5" class="step">
+        <div data-page-node-id="tnJ3odAOgdA1SJIk6FuGe7" class="num"><!--pnid:HR0AES8Kl7wvmOXI9F3fsw-->03</div>
+        <h3 data-page-node-id="7JXuXLniyqEWR2tohgQcM0"><!--pnid:hAcOBQzQGCMdhqBCTn22Ne-->自动缓存</h3>
+        <p data-page-node-id="HaVQB7xOMbegFA74d01XB1"><!--pnid:WEgLd2DFHsOJ5sYWVG0uTV-->同词同句只查一次，省钱也更快</p>
+      </div>
+    </div>
+  </section>
+
+  <!--pnid:4Q7o2r7mTZHjOIIEnTfrww--><!-- 阅读阶段 -->
+  <section data-page-node-id="WUFX4bCRg45G1a84qEb6Md" hidden id="readStage">
+    <div data-page-node-id="NP0Adt4dAJQEx8M9D22kkI" class="readbar" hidden id="readbar">
+      <div data-page-node-id="eWXfa13nji2nTCaZCY1tzl" class="readbar-meta" id="metaText"><!--pnid:0Myj86sk0TDqB69hf8h3jw-->—</div>
+      <div data-page-node-id="IEDHBPdERtqrMbkqHSskAv" class="readbar-actions">
+        <div data-page-node-id="Wuzow9Wgeh81s8YiWHDbjx" aria-label="排版方式" class="seg" role="group">
+          <button data-page-node-id="AceWhqhTYtDsobBRQIzriL" class="seg-btn is-on" data-view="lines" type="button"><!--pnid:mLKROx0FaKD6D43iVJU3E6-->原文换行</button>
+          <button data-page-node-id="eQaK4trOpemX5ro77f8YGS" class="seg-btn" data-view="flow" type="button"><!--pnid:tkwKeCkzrOczbUyMoztl68-->连成段落</button>
+        </div>
+        <button data-page-node-id="Y7qaxFy1mNUH3RBmBQc3wo" class="btn tiny" id="btnCopy" type="button"><!--pnid:8cKDrEev726HfmeL0jWDZu-->复制</button>
+        <button data-page-node-id="LX1jRbIxGLU6lOeTo4fsXX" class="btn tiny" id="btnReset" type="button"><!--pnid:8JcNeaT3LfffqeiXatzCYr-->换一张</button>
+      </div>
+    </div>
+
+    <div data-page-node-id="tsV2nwTvlCZEbqeyMBFEwN" class="progress-card" hidden id="progressCard">
+      <div data-page-node-id="EwWDAY2y6BhO47wxPwzjRU" class="thumb"><img data-page-node-id="m7CRlNFaU6EXySREX0xuCS" alt="待识别图片" id="preview"></div>
+      <div data-page-node-id="daaRF0s1VVxEZvy0m1XxkE" class="prog-main">
+        <div data-page-node-id="AsFeMEYuZxEG9QBockMAJk" class="prog-row">
+          <span data-page-node-id="5MPWfeJqKbqUesVqjGMsFv" id="ocrStatus"><!--pnid:uuuiqjtDtmFVqTEFuhbYr2-->准备中…</span>
+          <span data-page-node-id="9xui291iKJAgrXXgYmMKcE" id="ocrPct"></span>
+        </div>
+        <div data-page-node-id="NEeZwHENKG5N8l99NvjKnY" class="bar"><i data-page-node-id="LSTZIFoYTjgj209B7mfxM1" id="barFill"></i></div>
+        <div data-page-node-id="vrnQIZnQVUfTxP1HQfeIhW" class="prog-hint" id="ocrHint"><!--pnid:c52Jf3hY5LwybFhNRmzZMq-->首次识别需要下载英文语言包（约 10 MB），请稍候</div>
+        <button data-page-node-id="T1Y6we5CHca18lQlM1V3EF" class="btn tiny" hidden id="btnRetryUpload" type="button" style="margin-top:10px"><!--pnid:JwdgtevkMaUhuTqxtC4gln-->重新选择图片</button>
+      </div>
+    </div>
+
+    <div data-page-node-id="zdjnkoQy7jeq3ICRq7jkCT" class="read-tip" hidden id="readTip"><!--pnid:5HLgm2TOVaNWij2Xp9SmuE-->点击任意单词，查看它在当前句子里的意思</div>
+    <article data-page-node-id="8UjbHnI8eSqvRE012rF83y" class="paper" hidden id="textContent"></article>
+  </section>
+</main>
+
+<!--pnid:uKUosVTZJmVQRZKlvVz3p7--><!-- 单词讲解浮动面板 -->
+<aside data-page-node-id="KzuKdUI3fDmDaytWSTXHGS" aria-label="单词讲解" aria-live="polite" class="panel" hidden id="panel">
+  <div data-page-node-id="fy0KwuOsnv8s5ysycigfwH" aria-hidden="true" class="panel-grip" id="panelGrip"></div>
+  <header data-page-node-id="M869LNGrNLqmdd7A2TtDrU" class="panel-head">
+    <div data-page-node-id="iXGqv1yA7bZ5qw1wKkMJ3I" class="panel-title">
+      <h2 data-page-node-id="c04wuZq8X9OQ2opQn2ddI7" id="pWord"><!--pnid:LLJxhDvEYJqZN30lNHkBaa-->—</h2>
+      <div data-page-node-id="Y28wEg7Krt9FUUYKfmoOaE" class="panel-meta">
+        <span data-page-node-id="8QXyzYkbO343Gh81hCSwoB" class="phonetic" id="pPhonetic"></span>
+        <span data-page-node-id="Yi0GEjjSFEG2OrJGrcYymX" class="chip" hidden id="pPos"></span>
+        <span data-page-node-id="OTsGedA0c9ZqXaAOupqfEU" class="chip chip-soft" hidden id="pFlag"><!--pnid:gLLxvdopEc2ukjf3mNBCBe-->本地缓存</span>
+      </div>
+    </div>
+    <button data-page-node-id="AzzC5X48K09WaWbz1GAQ13" aria-label="关闭面板" class="icon-btn" id="pClose" type="button">
+      <svg data-page-node-id="n5GA2aCqEczMcqRcp8fM6K" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24" width="17"><path data-page-node-id="SvT0DZyaQEqYo6qBGGf1Zw" d="M18 6 6 18M6 6l12 12"></path></svg>
+    </button>
+  </header>
+  <div data-page-node-id="WgkZiRxhYn6dIrRXcqSi2y" class="panel-body" id="pBody"></div>
+</aside>
+
+<!--pnid:4NPGsvgsFBBQj4LyGlYNbr--><!-- 设置弹层 -->
+<div data-page-node-id="iGOCcAxdup0CJpHeGecTlJ" class="mask" hidden id="settingsMask">
+  <div data-page-node-id="BuahmV64symhGCyl1G0sis" aria-labelledby="setTitle" aria-modal="true" class="sheet" role="dialog">
+    <header data-page-node-id="l8gpawmDPHunzlVl1mgr74" class="sheet-head">
+      <h2 data-page-node-id="NqksaXuOjX5wbbPTq0iIsS" id="setTitle"><!--pnid:LMjaNPCqvEoG9HgPolZ3RE-->API 设置</h2>
+      <button data-page-node-id="wZSEJ4tiVnumryGBgy33Xv" aria-label="关闭设置" class="icon-btn" id="setClose" type="button">
+        <svg data-page-node-id="hrUAO7qu5MRUWMruj7HzPs" fill="none" height="17" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24" width="17"><path data-page-node-id="lqchtfRhlTNaB6tq3EAyA0" d="M18 6 6 18M6 6l12 12"></path></svg>
+      </button>
+    </header>
+    <div data-page-node-id="p1zK5tCbA0IbeGP5sWjq0C" class="sheet-body">
+      <div data-page-node-id="ok1ww5SUmRlQbVdhbRwS22" class="field">
+        <label data-page-node-id="4ua2faq5UZLXj7vqPOSbyw" for="cfgPreset"><!--pnid:pS4SKitygfid0ZcvUW3RqT-->服务预设</label>
+        <select data-page-node-id="bidSWxCbsgszE8rhbTr3wu" id="cfgPreset"></select>
+      </div>
+      <div data-page-node-id="WVFdQZx62nxIa6ox5u5gOc" class="field">
+        <label data-page-node-id="sgKVDHz5ifwyeWwclySIU6" for="cfgEndpoint"><!--pnid:QpsNSI2tun2g2bcQEgsMuF-->接口地址</label>
+        <input data-page-node-id="cZ6G3aanzt5Tz1IktFRaJR" autocomplete="off" id="cfgEndpoint" placeholder="https://api.example.com/v1/chat/completions" spellcheck="false" type="url">
+        <p data-page-node-id="i5VpJMrBWAl9qiEE4nzXrT" class="hint"><!--pnid:TEKdd4ebi5pSp5lGD0ruPn-->兼容 OpenAI Chat Completions 格式即可。若只填到 <code data-page-node-id="LtkIJ5CHDcWtDfkR8Bfxa2" data-pnid-children="MwPQ6oX2TGOuL3wY1Hv0QH">/v1</code><!--pnid:tj56PHmBXUIHVfVbvGTSMm-->，会自动补全 <code data-page-node-id="i9twkAn4470xyQEEioW4N2" data-pnid-children="PjG0FNlyWEXsHq3sGmbXj2">/chat/completions</code><!--pnid:hW2LHMRSGk0Jb8AI7VbReR-->。</p>
+      </div>
+      <div data-page-node-id="o9pi2t7nZraGJ7dtMY04CA" class="field">
+        <label data-page-node-id="xwmmrcG3F1yVtRirqZnPKh" for="cfgModel"><!--pnid:508GH5e3O557jEKYtjqa2j-->模型名称</label>
+        <input data-page-node-id="NNQ9pXy9wkzzrc172EFVIi" autocomplete="off" id="cfgModel" placeholder="gpt-4o-mini" spellcheck="false" type="text">
+      </div>
+      <div data-page-node-id="mPVk2wDTjLhg4m6dQI1k3Z" class="field">
+        <label data-page-node-id="9eFCvZo7jdfBt3pzKkWa02" for="cfgKey"><!--pnid:2zekirH8VNURDFzQrTJf3X-->API Key</label>
+        <div data-page-node-id="5CGOBS3ktcV3KCNHEmNdvf" class="key-row">
+          <input data-page-node-id="BHdRSBkiv7czyDQx0xirzv" autocomplete="off" id="cfgKey" placeholder="sk-..." spellcheck="false" type="password">
+          <button data-page-node-id="pQ4kOfoFLJOmFjcL3EjYDJ" class="btn tiny" id="btnToggleKey" type="button"><!--pnid:edEOFoMdQfuzXF97lHlixT-->显示</button>
+        </div>
+        <p data-page-node-id="DUM1JgLAAznJq2L7pNOa1L" class="hint"><!--pnid:8dvjo2aXCXUsRicNAME5E4-->Key 只保存在本机浏览器的 localStorage，不会写进源码，也不会发给第三方。公用电脑上请及时清除。</p>
+      </div>
+      <div data-page-node-id="xVyfoBy64hWiGaA2DFLiMm" class="test-result" hidden id="testResult"></div>
+      <p data-page-node-id="sZrqdlaYC993NMTKrU1lfX" class="hint" style="margin-top:12px"><!--pnid:rC6gFmybBDvVCrFYWrwKiC-->部分服务商不允许浏览器直连（CORS）。遇到「网络请求失败」时，可换用支持跨域的接口，或用本地代理转发。</p>
+    </div>
+    <footer data-page-node-id="3rmkNHNUSkRYOQBJtXjni1" class="sheet-foot">
+      <button data-page-node-id="JywzhCGD3FbP2ych7jXOgX" class="btn ghost" id="btnClearCfg" type="button"><!--pnid:AH7eU6EH1wxRoFnD517PIZ-->清除配置</button>
+      <div data-page-node-id="b4o5tOdomkJwjkwkMmxm78" class="grow"></div>
+      <button data-page-node-id="WN572VzBXQfLn5ravu2PCC" class="btn" id="btnTest" type="button"><!--pnid:xEPJtqAVuXOQetvaMwtdmg-->测试连接</button>
+      <button data-page-node-id="ixdwxWmyTHPqfdx1TcCT06" class="btn primary" id="btnSaveCfg" type="button"><!--pnid:CXufTgAuomhYuF3xXdHirH-->保存</button>
+    </footer>
+  </div>
+</div>
+
+<div data-page-node-id="aLggQYvX2iRoNL2bvrN4ta" id="toast"></div>
+
+<script data-page-node-id="J1rkvYMkMaYYr1RQ60DgiA" src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script data-page-node-id="w0VtN7R6Isd5wddCHGIXQQ" data-pnid-children="PGvOdASsmfryByEd7hWVrI">
+(function () {
+  'use strict';
+
+  /* =========================================================
+     0. 工具
+     ========================================================= */
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+  ));
+  const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+
+  let toastTimer = null;
+  function toast(msg, ms) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), ms || 2600);
+  }
+
+  const LS_CONF = 'lexilens.config.v1';
+  const LS_CACHE = 'lexilens.cache.v1';
+  const CACHE_LIMIT = 300;
+
+  const PRESETS = [
+    { id: 'openai',      label: 'OpenAI',              endpoint: 'https://api.openai.com/v1/chat/completions', model: 'gpt-4o-mini' },
+    { id: 'deepseek',    label: 'DeepSeek 深度求索',    endpoint: 'https://api.deepseek.com/v1/chat/completions', model: 'deepseek-chat' },
+    { id: 'qwen',        label: '阿里云百炼 Qwen',      endpoint: 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions', model: 'qwen-plus' },
+    { id: 'moonshot',    label: '月之暗面 Kimi',        endpoint: 'https://api.moonshot.cn/v1/chat/completions', model: 'moonshot-v1-8k' },
+    { id: 'zhipu',       label: '智谱 GLM',            endpoint: 'https://open.bigmodel.cn/api/paas/v4/chat/completions', model: 'glm-4-flash' },
+    { id: 'siliconflow', label: '硅基流动',             endpoint: 'https://api.siliconflow.cn/v1/chat/completions', model: 'Qwen/Qwen2.5-7B-Instruct' },
+    { id: 'ollama',      label: '本地 Ollama（无需 Key）', endpoint: 'http://localhost:11434/v1/chat/completions', model: 'qwen2.5:7b' },
+    { id: 'custom',      label: '自定义',              endpoint: '', model: '' }
+  ];
+
+  /* =========================================================
+     1. 配置与缓存
+     ========================================================= */
+  function loadConf() {
+    try {
+      const raw = localStorage.getItem(LS_CONF);
+      const c = raw ? JSON.parse(raw) : {};
+      return {
+        preset: c.preset || 'custom',
+        endpoint: c.endpoint || '',
+        model: c.model || '',
+        key: c.key || ''
+      };
+    } catch (e) {
+      return { preset: 'custom', endpoint: '', model: '', key: '' };
+    }
+  }
+  function saveConf(c) {
+    try { localStorage.setItem(LS_CONF, JSON.stringify(c)); } catch (e) { /* 隐私模式下忽略 */ }
+  }
+  const isLocal = (url) => /^https?:\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])/i.test(url || '');
+  function confReady(c) {
+    return !!(c && c.endpoint && c.model && (c.key || isLocal(c.endpoint)));
+  }
+
+  let cacheMap = (function () {
+    try { return JSON.parse(localStorage.getItem(LS_CACHE) || '{}') || {}; }
+    catch (e) { return {}; }
+  })();
+  function cacheKey(word, sentence) {
+    return word.toLowerCase() + '||' + sentence;
+  }
+  function readCache(k) {
+    const item = cacheMap[k];
+    return item && item.v ? item.v : null;
+  }
+  function writeCache(k, v) {
+    cacheMap[k] = { v: v, t: Date.now() };
+    const keys = Object.keys(cacheMap);
+    if (keys.length > CACHE_LIMIT) {
+      keys.sort((a, b) => (cacheMap[a].t || 0) - (cacheMap[b].t || 0))
+          .slice(0, keys.length - CACHE_LIMIT)
+          .forEach((x) => { delete cacheMap[x]; });
+    }
+    try { localStorage.setItem(LS_CACHE, JSON.stringify(cacheMap)); } catch (e) { /* 配额满则只在内存保留 */ }
+  }
+
+  /* =========================================================
+     2. 分词与断句（纯函数，可单独测试）
+     ========================================================= */
+
+  // 依次匹配：缩写(U.S./e.g./Ph.D.) → 千分位数字 → 普通数字 → 带撇号/连字符的词
+  const WORD_SRC = [
+    '(?:[A-Za-z]{1,4}\\.){2,}',
+    '\\d{1,3}(?:,\\d{3})+(?:\\.\\d+)?',
+    '\\d+(?:\\.\\d+)?(?:st|nd|rd|th|s)?',
+    "[A-Za-z0-9]+(?:['\u2019\\-][A-Za-z0-9]+)*['\u2019]?"
+  ].join('|');
+
+  // 缩写表：句号后不切句
+  const ABBREV = new Set(('mr mrs ms dr prof st jr sr vs etc fig inc ltd co corp dept est approx al ' +
+    'u.s u.k u.s.a a.m p.m e.g i.e cf viz ph.d jan feb mar apr jun jul aug sep sept oct nov dec ' +
+    'mon tue wed thu fri sat sun').split(' '));
+
+  /**
+   * 把一段文本切成 token：
+   *  - word：可点击的单词（don't / well-known / U.S. / e.g. 都是一个整体）
+   *  - punct：标点
+   *  - space：空格
+   *  - br：换行
+   */
+  function tokenize(text) {
+    const re = new RegExp(WORD_SRC, 'y');
+    const out = [];
+    let i = 0;
+    while (i < text.length) {
+      const ch = text[i];
+      if (ch === '\n') { out.push({ type: 'br', start: i, end: i + 1, text: '\n' }); i++; continue; }
+      if (/\s/.test(ch)) {
+        let j = i;
+        while (j < text.length && text[j] !== '\n' && /\s/.test(text[j])) j++;
+        out.push({ type: 'space', start: i, end: j, text: ' ' });
+        i = j; continue;
+      }
+      re.lastIndex = i;
+      const m = re.exec(text);
+      if (m && m.index === i && m[0]) {
+        out.push({ type: 'word', start: i, end: i + m[0].length, text: m[0] });
+        i += m[0].length;
+        continue;
+      }
+      let j = i;
+      while (j < text.length && !/[\sA-Za-z0-9]/.test(text[j])) j++;
+      if (j === i) j = i + 1;
+      out.push({ type: 'punct', start: i, end: j, text: text.slice(i, j) });
+      i = j;
+    }
+    return out;
+  }
+
+  function isAbbrevAt(text, dotIdx) {
+    const before = text.slice(Math.max(0, dotIdx - 14), dotIdx);
+    const m = before.match(/([A-Za-z](?:[A-Za-z.]*[A-Za-z])?)$/);
+    if (!m) return false;
+    const w = m[1].toLowerCase();
+    return ABBREV.has(w) || w.length === 1; // 单字母人名缩写 J. K.
+  }
+
+  /** 按句号/问号/感叹号切句，避开常见缩写；返回带位置的句子区间 */
+  function splitSentences(text) {
+    const out = [];
+    let start = 0, i = 0;
+
+    const push = (a, b) => {
+      const raw = text.slice(a, b);
+      if (!raw.trim()) return;
+      const lead = raw.length - raw.replace(/^\s+/, '').length;
+      const trail = raw.length - raw.replace(/\s+$/, '').length;
+      const s = a + lead, e = b - trail;
+      if (e > s) out.push({ start: s, end: e, text: text.slice(s, e) });
+    };
+
+    while (i < text.length) {
+      const c = text[i];
+      if (c === '.' || c === '!' || c === '?' || c === '\u2026') {
+        // 小数点（1,000.50）不是句末
+        if (c === '.' && /[0-9]/.test(text[i - 1] || '') && /[0-9]/.test(text[i + 1] || '')) { i++; continue; }
+        let j = i;
+        while (j + 1 < text.length && '.!?\u2026'.indexOf(text[j + 1]) >= 0) j++;
+        let k = j;
+        while (k + 1 < text.length && '"\'\u201d\u2019)]'.indexOf(text[k + 1]) >= 0) k++;
+
+        let n = k + 1;
+        while (n < text.length && /\s/.test(text[n])) n++;
+
+        if (n >= text.length) { push(start, k + 1); start = text.length; break; }
+
+        const capNext = /[A-Z0-9"\u201c'\u2018(\[]/.test(text[n]);
+        if (!capNext) { i = k + 1; continue; }               // 后面不是新句子的开头
+        if (c === '.' && isAbbrevAt(text, i)) { i = k + 1; continue; } // 缩写
+
+        push(start, k + 1);
+        start = n;
+        i = n;
+        continue;
+      }
+      i++;
+    }
+    if (start < text.length) push(start, text.length);
+
+    // 把 "1." 这类没有字母的碎片合并到下一句
+    const merged = [];
+    for (const s of out) {
+      const prev = merged[merged.length - 1];
+      if (prev && !/[A-Za-z]/.test(prev.text) && prev.text.length < 6) {
+        merged[merged.length - 1] = { start: prev.start, end: s.end, text: text.slice(prev.start, s.end) };
+      } else {
+        merged.push({ start: s.start, end: s.end, text: s.text });
+      }
+    }
+    return merged;
+  }
+
+  /** 给每个 word token 挂上它所在的完整句子 */
+  function attachSentences(tokens, sentences) {
+    if (!sentences.length) return;
+    let si = 0;
+    for (const t of tokens) {
+      if (t.type !== 'word') continue;
+      while (si < sentences.length - 1 && t.start >= sentences[si].end) si++;
+      const s = sentences[si];
+      t.sentence = (s && t.start >= s.start && t.start < s.end)
+        ? s.text
+        : sentences[Math.min(si, sentences.length - 1)].text;
+    }
+  }
+
+  /* =========================================================
+     3. OCR 结果 → 段落
+     ========================================================= */
+
+  /** 把 OCR 的行拼成段落文本：行末连字符断词会被接上，其余保留换行 */
+  function buildParaText(lines) {
+    let text = '';
+    for (let i = 0; i < lines.length; i++) {
+      const cur = lines[i].text;
+      if (i === 0) { text = cur; continue; }
+      const prev = lines[i - 1].text;
+      const glued = /[A-Za-z]-$/.test(prev) && /^[a-z]/.test(cur);
+      text += (glued ? '' : '\n') + cur;
+    }
+    return text;
+  }
+
+  function median(arr) {
+    if (!arr.length) return 0;
+    const s = arr.slice().sort((a, b) => a - b);
+    const mid = Math.floor(s.length / 2);
+    return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+  }
+
+  /**
+   * 按行间空隙重新切段：Tesseract 的 paragraph 划分经常过碎或过糙，
+   * 这里用行距推算「正常换行」和「空行」的区别，更贴近原图排版。
+   */
+  function segmentLines(lines) {
+    if (lines.length < 2) return [lines];
+    if (!lines.every((l) => l.bbox)) return [lines];
+
+    const tops = [], gaps = [];
+    for (let i = 1; i < lines.length; i++) {
+      tops.push(lines[i].bbox.y0 - lines[i - 1].bbox.y0);
+      gaps.push(lines[i].bbox.y0 - lines[i - 1].bbox.y1);
+    }
+    const medTop = Math.max(6, median(tops));
+    const medGap = Math.max(2, median(gaps));
+    const gapLimit = Math.max(medGap * 2.2, medTop * 0.32);
+
+    const groups = [[lines[0]]];
+    for (let i = 1; i < lines.length; i++) {
+      const a = lines[i - 1].bbox, b = lines[i].bbox;
+      const gap = b.y0 - a.y1;
+      const top = b.y0 - a.y0;
+      const isBreak = gap > gapLimit || top > medTop * 1.5;
+      if (isBreak) groups.push([lines[i]]);
+      else groups[groups.length - 1].push(lines[i]);
+    }
+    return groups;
+  }
+
+  function extractParagraphs(data) {
+    const paras = [];
+    const blocks = Array.isArray(data.blocks) ? data.blocks : [];
+
+    for (const b of blocks) {
+      const ps = Array.isArray(b.paragraphs) ? b.paragraphs : (b.lines ? [b] : []);
+      let blockLines = [];
+      for (const p of ps) {
+        (p.lines || []).forEach((l) => {
+          const t = norm(l.text);
+          if (t) blockLines.push({ text: t, bbox: l.bbox });
+        });
+      }
+      if (!blockLines.length) continue;
+      segmentLines(blockLines).forEach((g) => paras.push({ lines: g }));
+    }
+
+    // 兜底：没有结构化结果时按空行切段
+    if (!paras.length && data.text) {
+      String(data.text).replace(/\r/g, '').split(/\n{2,}/).forEach((chunk) => {
+        const lines = chunk.split('\n').map((s) => ({ text: norm(s), bbox: null })).filter((l) => l.text);
+        if (lines.length) paras.push({ lines: lines });
+      });
+    }
+    return paras;
+  }
+
+  /* =========================================================
+     4. 渲染正文
+     ========================================================= */
+  const state = {
+    paras: [],
+    view: 'lines',
+    wordCount: 0,
+    activeEl: null,
+    previewUrl: null
+  };
+
+  function buildModel(rawParas) {
+    state.paras = [];
+    state.wordCount = 0;
+    for (const p of rawParas) {
+      const text = buildParaText(p.lines);
+      if (!text) continue;
+      const tokens = tokenize(text);
+      const sentences = splitSentences(text);
+      attachSentences(tokens, sentences);
+      const wc = tokens.reduce((n, t) => n + (t.type === 'word' ? 1 : 0), 0);
+      if (!wc) continue;
+      state.paras.push({ text: text, tokens: tokens, wordCount: wc });
+      state.wordCount += wc;
+    }
+  }
+
+  function renderText() {
+    const box = $('textContent');
+    const frag = document.createDocumentFragment();
+
+    state.paras.forEach((para, pi) => {
+      const p = document.createElement('p');
+      p.className = 'para';
+      para.tokens.forEach((t, ti) => {
+        if (t.type === 'word') {
+          const span = document.createElement('span');
+          span.className = 'w';
+          span.dataset.p = String(pi);
+          span.dataset.t = String(ti);
+          span.textContent = t.text;
+          p.appendChild(span);
+        } else if (t.type === 'br') {
+          p.appendChild(state.view === 'lines' ? document.createElement('br') : document.createTextNode(' '));
+        } else if (t.type === 'space') {
+          p.appendChild(document.createTextNode(' '));
+        } else {
+          p.appendChild(document.createTextNode(t.text));
+        }
+      });
+      frag.appendChild(p);
+    });
+
+    box.replaceChildren(frag);
+
+    const paraCount = state.paras.length;
+    $('metaText').innerHTML = '<b>' + paraCount + '</b> 段 · <b>' + state.wordCount + '</b> 个单词';
+  }
+
+  /* =========================================================
+     5. OCR 流程
+     ========================================================= */
+  const OCR_LABELS = {
+    'loading tesseract core': '加载识别引擎…',
+    'initializing tesseract': '初始化引擎…',
+    'loading language traineddata': '下载英文语言包…',
+    'initializing api': '准备识别…',
+    'recognizing text': '识别文字…'
+  };
+
+  let workerPromise = null;
+  let ocrRunId = 0;
+  const ocrUI = {
+    card: () => $('progressCard'),
+    status: () => $('ocrStatus'),
+    pct: () => $('ocrPct'),
+    bar: () => $('barFill'),
+    hint: () => $('ocrHint')
+  };
+
+  function setProgress(label, pct) {
+    ocrUI.status().textContent = label;
+    const bar = ocrUI.bar();
+    if (pct == null) {
+      bar.classList.add('indet');
+      bar.style.width = '30%';
+      ocrUI.pct().textContent = '';
+    } else {
+      bar.classList.remove('indet');
+      bar.style.width = Math.max(3, Math.round(pct * 100)) + '%';
+      ocrUI.pct().textContent = Math.round(pct * 100) + '%';
+    }
+  }
+
+  function ocrError(msg) {
+    ocrUI.bar().classList.remove('indet');
+    ocrUI.bar().style.width = '100%';
+    ocrUI.bar().style.background = '#e9b3ad';
+    ocrUI.status().textContent = '识别失败';
+    ocrUI.pct().textContent = '';
+    ocrUI.hint().classList.add('err');
+    ocrUI.hint().textContent = msg;
+    $('btnRetryUpload').hidden = false;
+  }
+
+  function getWorker() {
+    if (!workerPromise) {
+      workerPromise = Tesseract.createWorker('eng', 1, {
+        logger: (m) => {
+          if (!m) return;
+          if (m.status === 'recognizing text') setProgress('识别文字…', m.progress || 0);
+          else setProgress(OCR_LABELS[m.status] || m.status, null);
+        }
+      }).catch((err) => {
+        workerPromise = null;
+        throw err;
+      });
+    }
+    return workerPromise;
+  }
+
+  /** 统一缩放 + 修正 EXIF 方向，避免手机照片方向错乱、大图过慢 */
+  async function prepareImage(file) {
+    try {
+      let bmp;
+      try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+      catch (e) { bmp = await createImageBitmap(file); }
+      const maxSide = 2400;
+      const scale = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
+      const w = Math.max(1, Math.round(bmp.width * scale));
+      const h = Math.max(1, Math.round(bmp.height * scale));
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(bmp, 0, 0, w, h);
+      if (bmp.close) bmp.close();
+      const blob = await new Promise((res) => canvas.toBlob(res, 'image/png'));
+      return blob || file;
+    } catch (e) {
+      return file;
+    }
+  }
+
+  async function runOCR(file) {
+    if (!window.Tesseract) {
+      toast('识别引擎未加载成功，请检查网络后刷新页面');
+      return;
+    }
+
+    // 进入阅读阶段并展示进度
+    $('uploadStage').hidden = true;
+    $('readStage').hidden = false;
+    $('readbar').hidden = true;
+    $('textContent').hidden = true;
+    $('readTip').hidden = true;
+    const card = ocrUI.card();
+    card.hidden = false;
+    $('btnRetryUpload').hidden = true;
+    ocrUI.hint().classList.remove('err');
+    ocrUI.hint().textContent = '首次识别需要下载英文语言包（约 10 MB），请稍候';
+    ocrUI.bar().style.background = '';
+
+    if (state.previewUrl) URL.revokeObjectURL(state.previewUrl);
+    state.previewUrl = URL.createObjectURL(file);
+    $('preview').src = state.previewUrl;
+
+    const runId = ++ocrRunId;
+
+    setProgress('读取图片…', null);
+
+    try {
+      const prepared = await prepareImage(file);
+      setProgress('启动识别引擎…', null);
+      const worker = await getWorker();
+      const result = await worker.recognize(prepared, {}, { text: true, blocks: true });
+      const data = result && result.data ? result.data : result;
+
+      if (runId !== ocrRunId) return;   // 已重新选择图片
+      setProgress('整理段落…', 0.99);
+      const paras = extractParagraphs(data || {});
+      if (!paras.length) throw new Error('没有识别到文字，试试更清晰的图片或裁掉多余背景。');
+
+      buildModel(paras);
+      if (!state.paras.length) throw new Error('没有识别到可用的英文单词。');
+
+      renderText();
+      card.hidden = true;
+      $('readbar').hidden = false;
+      $('readTip').hidden = false;
+      $('textContent').hidden = false;
+      $('textContent').style.animation = 'none';
+      void $('textContent').offsetWidth;
+      $('textContent').style.animation = '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      toast('识别完成：' + state.wordCount + ' 个单词，点击任意单词查看讲解');
+    } catch (err) {
+      console.error(err);
+      const raw = (err && err.message) ? err.message : '';
+      const friendly = /fetch|network|load|import|wasm/i.test(raw)
+        ? '识别引擎加载失败，请检查网络后点「重新选择图片」重试。'
+        : (raw || '识别过程出错，请重试。');
+      ocrError(friendly);
+    }
+  }
+
+  function resetToUpload() {
+    ocrRunId++;                        // 让进行中的识别结果作废
+    $('uploadStage').hidden = false;
+    $('readStage').hidden = true;
+    $('textContent').replaceChildren();
+    $('readbar').hidden = true;
+    $('readTip').hidden = true;
+    ocrUI.card().hidden = true;
+    $('preview').removeAttribute('src');
+    if (state.previewUrl) { URL.revokeObjectURL(state.previewUrl); state.previewUrl = null; }
+    state.paras = [];
+    state.wordCount = 0;
+    closePanel();
+    $('fileInput').value = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* =========================================================
+     6. AI 查询
+     ========================================================= */
+  const FIELDS = ['word', 'phonetic', 'partOfSpeech', 'translation', 'contextMeaning', 'example', 'exampleTranslation', 'explanation'];
+
+  const SYSTEM_PROMPT = [
+    '你是一位为中文母语学习者服务的英语词典编辑与英语教师。',
+    '你只输出一个 JSON 对象，绝不输出 JSON 之外的任何文字，不使用 Markdown 代码块，不添加注释或前后缀。'
+  ].join('');
+
+  function buildUserPrompt(p) {
+    return [
+      '请解释下面这个英文单词在当前句子中的意思。',
+      '',
+      '【单词】' + p.word,
+      '【所在句子】' + p.sentence,
+      '【段落上下文】' + p.paraText,
+      '',
+      '返回 JSON，字段固定为：',
+      '{',
+      '  "word": "所查单词本身（保持句中的书写形式）",',
+      '  "phonetic": "音标，用斜杠包裹，如 /ˈwɜːrd/",',
+      '  "partOfSpeech": "词性，中文+缩写，如 名词 n.",',
+      '  "translation": "最常用的基础中文释义，简洁",',
+      '  "contextMeaning": "该词在本句中的具体含义，要结合句子，不要照抄基础释义",',
+      '  "example": "另造一个英文例句，不要用原句",',
+      '  "exampleTranslation": "例句的中文翻译",',
+      '  "explanation": "60 字以内，说明搭配、语感或易错点；若本词是变形，开头注明「原形：xxx」"',
+      '}',
+      '所有字段都必须是字符串，必须全部返回。'
+    ].join('\n');
+  }
+
+  class HttpError extends Error {
+    constructor(status, detail) {
+      super('HTTP ' + status);
+      this.name = 'HttpError';
+      this.status = status;
+      this.detail = detail || '';
+    }
+  }
+
+  function normalizeEndpoint(raw) {
+    let s = String(raw || '').trim();
+    if (!s) return '';
+    if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
+    s = s.replace(/\/+$/, '');
+    if (/\/chat\/completions$/i.test(s) || /\/completions$/i.test(s)) return s;
+    if (/\/v\d+$/i.test(s)) return s + '/chat/completions';
+    if (/^https?:\/\/[^/]+$/i.test(s)) return s + '/v1/chat/completions';
+    return s + '/chat/completions';
+  }
+
+  function extractContent(json) {
+    if (!json || typeof json !== 'object') throw new Error('接口返回为空');
+    if (json.error) {
+      const m = json.error.message || JSON.stringify(json.error).slice(0, 200);
+      throw new Error('接口返回错误：' + m);
+    }
+    const choice = json.choices && json.choices[0];
+    const content = choice && choice.message ? choice.message.content : null;
+    if (typeof content === 'string') return content;
+    if (Array.isArray(content)) return content.map((p) => (p && p.text) || '').join('');
+    if (typeof json.output_text === 'string') return json.output_text;
+    throw new Error('无法从接口响应中读取文本内容，请确认是 OpenAI Chat Completions 格式');
+  }
+
+  function parseJsonLoose(text) {
+    if (!text || typeof text !== 'string') throw new Error('模型返回为空');
+    let s = text.trim();
+    s = s.replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '').trim();
+    try { return JSON.parse(s); } catch (e) { /* 继续尝试 */ }
+    const a = s.indexOf('{'), b = s.lastIndexOf('}');
+    if (a >= 0 && b > a) {
+      const slice = s.slice(a, b + 1);
+      try { return JSON.parse(slice); } catch (e) { /* 继续尝试 */ }
+      try { return JSON.parse(slice.replace(/,\s*([}\]])/g, '$1')); } catch (e) { /* 失败 */ }
+    }
+    const err = new Error('模型没有返回合法 JSON');
+    err.raw = '模型原始返回：\n' + s.slice(0, 600);
+    throw err;
+  }
+
+  function normalizeResult(obj, fallbackWord) {
+    const src = {};
+    Object.keys(obj || {}).forEach((k) => {
+      src[k.toLowerCase().replace(/[^a-z]/g, '')] = obj[k];
+    });
+    const out = {};
+    FIELDS.forEach((f) => {
+      const v = src[f.toLowerCase()];
+      out[f] = (v == null ? '' : String(v)).trim();
+    });
+    if (!out.word) out.word = fallbackWord;
+    if (!out.translation && !out.contextMeaning) throw new Error('模型返回的内容缺少释义');
+    return out;
+  }
+
+  async function requestExplain(payload, conf, signal) {
+    const url = normalizeEndpoint(conf.endpoint);
+    const body = {
+      model: conf.model,
+      temperature: 0.2,
+      messages: [
+        { role: 'system', content: SYSTEM_PROMPT },
+        { role: 'user', content: buildUserPrompt(payload) }
+      ]
+    };
+
+    const call = async (jsonMode) => {
+      const headers = { 'Content-Type': 'application/json' };
+      if (conf.key) headers['Authorization'] = 'Bearer ' + conf.key;
+      const payloadBody = jsonMode ? Object.assign({}, body, { response_format: { type: 'json_object' } }) : body;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: headers,
+        body: JSON.stringify(payloadBody),
+        signal: signal
+      });
+      if (!res.ok) {
+        const detail = await res.text().catch(() => '');
+        throw new HttpError(res.status, detail);
+      }
+      return res.json();
+    };
+
+    let json;
+    try {
+      json = await call(true);            // 优先用 JSON 模式
+    } catch (e) {
+      if (e.name === 'AbortError') throw e;
+      if (e instanceof HttpError && (e.status === 400 || e.status === 422)) {
+        json = await call(false);         // 部分服务不支持 response_format，退回普通模式
+      } else {
+        throw e;
+      }
+    }
+
+    return normalizeResult(parseJsonLoose(extractContent(json)), payload.word);
+  }
+
+  /* =========================================================
+     7. 面板渲染
+     ========================================================= */
+  let inflight = null;
+  let lastReq = null;
+
+  function closePanel() {
+    if (inflight) { inflight.abort(); inflight = null; }
+    $('panel').hidden = true;
+    document.body.classList.remove('panel-open');
+    if (state.activeEl) state.activeEl.classList.remove('is-active');
+    state.activeEl = null;
+  }
+
+  function setActive(el) {
+    if (state.activeEl) state.activeEl.classList.remove('is-active');
+    state.activeEl = el;
+    if (el) el.classList.add('is-active');
+  }
+
+  function sec(label, html) {
+    return '<div class="sec"><div class="sec-label">' + label + '</div>' + html + '</div>';
+  }
+
+  function highlightWord(sentence, word) {
+    const idx = sentence.toLowerCase().indexOf(String(word).toLowerCase());
+    if (idx < 0) return esc(sentence);
+    return esc(sentence.slice(0, idx)) +
+      '<mark>' + esc(sentence.slice(idx, idx + word.length)) + '</mark>' +
+      esc(sentence.slice(idx + word.length));
+  }
+
+  function panelShell(word) {
+    $('panel').hidden = false;
+    document.body.classList.add('panel-open');
+    $('pWord').textContent = word || '—';
+    $('pPhonetic').textContent = '';
+    $('pPhonetic').hidden = true;
+    $('pPos').hidden = true;
+    $('pPos').textContent = '';
+    $('pFlag').hidden = true;
+  }
+
+  function showLoading(word) {
+    panelShell(word);
+    $('pPhonetic').hidden = false;
+    $('pPhonetic').textContent = '查询中…';
+    $('pBody').innerHTML =
+      '<div class="loading">' +
+        '<div class="loading-row"><span class="spinner"></span>正在结合句子语境查询…</div>' +
+        '<div class="sk"></div><div class="sk w70"></div><div class="sk w45"></div>' +
+      '</div>';
+  }
+
+  function showResult(data, meta) {
+    const ctx = lastReq;
+    panelShell(data.word || (ctx && ctx.word) || '');
+    $('pWord').textContent = data.word || (ctx && ctx.word) || '—';
+    $('pPhonetic').hidden = !data.phonetic;
+    $('pPhonetic').textContent = data.phonetic || '';
+    $('pPos').hidden = !data.partOfSpeech;
+    $('pPos').textContent = data.partOfSpeech || '';
+    $('pFlag').hidden = !(meta && meta.cached);
+
+    let html = '';
+    html += sec('基础释义', '<div class="t-strong">' + esc(data.translation || '—') + '</div>');
+    html += sec('语境义', '<div class="t-ctx">' + esc(data.contextMeaning || '—') + '</div>');
+    if (data.example) {
+      html += sec('例句',
+        '<div class="t-example">' + esc(data.example) + '</div>' +
+        (data.exampleTranslation ? '<div class="t-sub">' + esc(data.exampleTranslation) + '</div>' : ''));
+    }
+    if (data.explanation) {
+      html += sec('讲解', '<div class="t-sub">' + esc(data.explanation) + '</div>');
+    }
+    if (ctx && ctx.sentence) {
+      html += '<div class="panel-src">本句 · ' + highlightWord(ctx.sentence, ctx.word) + '</div>';
+    }
+    html += '<div class="panel-foot">' +
+      (meta && meta.cached ? '来自本地缓存 · 不消耗额度' : '由 ' + esc(loadConf().model || 'AI') + ' 生成') +
+      ' · 释义仅供参考</div>';
+
+    $('pBody').innerHTML = html;
+    $('pBody').scrollTop = 0;
+  }
+
+  function showNeedConfig(word) {
+    panelShell(word);
+    $('pBody').innerHTML =
+      '<div class="err-box">' +
+        '<div class="err-title">还没有配置 API</div>' +
+        '<div class="err-msg">查词需要你自己填写 API Key 和接口地址。设置只保存在本机浏览器里。</div>' +
+        '<div class="err-actions"><button class="btn primary tiny" id="errGoSettings" type="button">去配置</button></div>' +
+      '</div>';
+    const btn = $('errGoSettings');
+    if (btn) btn.addEventListener('click', () => openSettings());
+  }
+
+  function friendlyError(e) {
+    if (e instanceof TypeError && /fetch|network/i.test(e.message)) {
+      return '网络请求失败：可能是接口地址不对、网络不通，或该接口不允许浏览器跨域访问（CORS）。';
+    }
+    if (e instanceof HttpError) {
+      if (e.status === 401 || e.status === 403) return 'API Key 无效、已过期或没有该模型的权限（HTTP ' + e.status + '）。';
+      if (e.status === 404) return '接口地址不存在（404）。检查地址是否包含 /v1/chat/completions。';
+      if (e.status === 429) return '请求过于频繁或额度不足（429），稍后再试。';
+      if (e.status >= 500) return '模型服务端出错（HTTP ' + e.status + '），稍后重试。';
+      return '请求被拒绝（HTTP ' + e.status + '）。';
+    }
+    return e && e.message ? e.message : '未知错误';
+  }
+
+  function showError(req, e) {
+    panelShell(req.word);
+    const detail = (e && e.detail ? String(e.detail) : '') ||
+                   (e && e.raw ? String(e.raw) : '') ||
+                   (e && e.stack ? String(e.stack) : '');
+    $('pBody').innerHTML =
+      '<div class="err-box">' +
+        '<div class="err-title">查询失败</div>' +
+        '<div class="err-msg">' + esc(friendlyError(e)) + '</div>' +
+        '<div class="err-actions">' +
+          '<button class="btn primary tiny" id="errRetry" type="button">重试</button>' +
+          '<button class="btn tiny" id="errCfg" type="button">检查设置</button>' +
+        '</div>' +
+        (detail.trim() ? '<details class="err-detail"><summary>查看详细信息</summary><pre>' + esc(detail.slice(0, 800)) + '</pre></details>' : '') +
+      '</div>';
+    $('errRetry').addEventListener('click', () => {
+      if (lastReq) runQuery(lastReq, state.activeEl, true);
+    });
+    $('errCfg').addEventListener('click', () => openSettings());
+  }
+
+  async function runQuery(req, anchorEl, force) {
+    if (!force) {
+      const cached = readCache(req.key);
+      if (cached) {
+        lastReq = req;
+        showResult(cached, { cached: true });
+        if (anchorEl) ensureVisible(anchorEl);
+        return;
+      }
+    }
+    if (!confReady(loadConf())) { showNeedConfig(req.word); return; }
+
+    lastReq = req;
+    showLoading(req.word);
+
+    if (inflight) inflight.abort();
+    inflight = new AbortController();
+    const signal = inflight.signal;
+
+    try {
+      const data = await requestExplain({ word: req.word, sentence: req.sentence, paraText: req.paraText }, loadConf(), signal);
+      if (signal.aborted) return;
+      writeCache(req.key, data);
+      showResult(data, {});
+      if (anchorEl) ensureVisible(anchorEl);
+    } catch (e) {
+      if (e.name === 'AbortError' || signal.aborted) return;
+      console.error('[lookup]', e);
+      showError(req, e);
+    } finally {
+      if (inflight && inflight.signal === signal) inflight = null;
+    }
+  }
+
+  function ensureVisible(anchorEl) {
+    if (window.innerWidth > 1199) return;
+    requestAnimationFrame(() => {
+      const panelRect = $('panel').getBoundingClientRect();
+      const r = anchorEl.getBoundingClientRect();
+      const limit = Math.min(panelRect.top, window.innerHeight * 0.5) - 16;
+      if (r.bottom > limit) {
+        window.scrollBy({ top: r.bottom - limit + 8, behavior: 'smooth' });
+      }
+    });
+  }
+
+  $('textContent').addEventListener('click', (ev) => {
+    const target = ev.target.closest ? ev.target.closest('.w') : null;
+    if (!target) return;
+    const sel = window.getSelection ? String(window.getSelection()) : '';
+    if (sel && sel.trim().length > 1) return;   // 用户在选文字，不触发查询
+
+    const pi = Number(target.dataset.p);
+    const ti = Number(target.dataset.t);
+    const para = state.paras[pi];
+    if (!para) return;
+    const tk = para.tokens[ti];
+    if (!tk || tk.type !== 'word') return;
+
+    const word = tk.text;
+    const sentence = norm(tk.sentence || para.text);
+    const paraText = norm(para.text);
+    const req = { word: word, sentence: sentence, paraText: paraText, key: cacheKey(word, sentence) };
+
+    setActive(target);
+    runQuery(req, target, false);
+  });
+
+  /* =========================================================
+     8. 设置
+     ========================================================= */
+  const presetSel = $('cfgPreset');
+  PRESETS.forEach((p) => {
+    const o = document.createElement('option');
+    o.value = p.id;
+    o.textContent = p.label;
+    presetSel.appendChild(o);
+  });
+
+  function fillSettingsForm(c) {
+    $('cfgPreset').value = PRESETS.some((p) => p.id === c.preset) ? c.preset : 'custom';
+    $('cfgEndpoint').value = c.endpoint || '';
+    $('cfgModel').value = c.model || '';
+    $('cfgKey').value = c.key || '';
+    $('cfgKey').type = 'password';
+    $('btnToggleKey').textContent = '显示';
+    $('testResult').hidden = true;
+  }
+
+  function openSettings() {
+    fillSettingsForm(loadConf());
+    $('settingsMask').hidden = false;
+    setTimeout(() => $('cfgEndpoint').focus(), 60);
+  }
+  function closeSettings() { $('settingsMask').hidden = true; }
+
+  function refreshCfgPill() {
+    const c = loadConf();
+    const ok = confReady(c);
+    const pill = $('cfgPill');
+    pill.classList.toggle('ok', ok);
+    pill.classList.toggle('warn', !ok);
+    const name = c.model || '';
+    $('cfgPillText').textContent = ok ? (name.length > 16 ? name.slice(0, 16) + '…' : name) : '未配置 API';
+    pill.title = ok ? ('当前模型：' + name) : '点击填写 API Key';
+  }
+
+  function setTestResult(msg, kind) {
+    const el = $('testResult');
+    el.hidden = false;
+    el.className = 'test-result ' + kind;
+    el.textContent = msg;
+  }
+
+  function readForm() {
+    return {
+      preset: $('cfgPreset').value,
+      endpoint: $('cfgEndpoint').value.trim(),
+      model: $('cfgModel').value.trim(),
+      key: $('cfgKey').value.trim()
+    };
+  }
+
+  async function testConnection() {
+    const c = readForm();
+    if (!c.endpoint || !c.model) { setTestResult('请先填写接口地址和模型名称', 'err'); return; }
+    if (!c.key && !isLocal(c.endpoint)) { setTestResult('请先填写 API Key', 'err'); return; }
+    setTestResult('正在请求模型…', 'pending');
+    try {
+      const headers = { 'Content-Type': 'application/json' };
+      if (c.key) headers['Authorization'] = 'Bearer ' + c.key;
+      const res = await fetch(normalizeEndpoint(c.endpoint), {
+        method: 'POST',
+        headers: headers,
+        body: JSON.stringify({
+          model: c.model,
+          messages: [{ role: 'user', content: 'Reply with the single word: ok' }],
+          max_tokens: 8
+        })
+      });
+      const txt = await res.text();
+      if (!res.ok) throw new Error('HTTP ' + res.status + ' · ' + txt.slice(0, 160));
+      setTestResult('连接成功，可以开始查词了。', 'ok');
+    } catch (e) {
+      const msg = (e instanceof TypeError) ? '网络请求失败（可能是地址错误或接口不支持跨域 CORS）' : (e.message || String(e));
+      setTestResult('连接失败：' + msg, 'err');
+    }
+  }
+
+  /* =========================================================
+     9. 事件绑定
+     ========================================================= */
+  $('btnSettings').addEventListener('click', openSettings);
+  $('cfgPill').addEventListener('click', openSettings);
+  $('setClose').addEventListener('click', closeSettings);
+  $('settingsMask').addEventListener('click', (e) => { if (e.target === $('settingsMask')) closeSettings(); });
+
+  presetSel.addEventListener('change', () => {
+    const p = PRESETS.find((x) => x.id === presetSel.value);
+    if (!p || p.id === 'custom') return;
+    $('cfgEndpoint').value = p.endpoint;
+    $('cfgModel').value = p.model;
+  });
+
+  $('btnToggleKey').addEventListener('click', () => {
+    const input = $('cfgKey');
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    $('btnToggleKey').textContent = show ? '隐藏' : '显示';
+  });
+
+  $('btnSaveCfg').addEventListener('click', () => {
+    const c = readForm();
+    if (!c.endpoint || !c.model) { setTestResult('接口地址和模型名称不能为空', 'err'); return; }
+    saveConf(c);
+    refreshCfgPill();
+    closeSettings();
+    toast(confReady(c) ? '设置已保存，可以点词查询了' : '已保存，但还缺 API Key');
+  });
+
+  $('btnClearCfg').addEventListener('click', () => {
+    saveConf({ preset: 'custom', endpoint: '', model: '', key: '' });
+    fillSettingsForm(loadConf());
+    refreshCfgPill();
+    setTestResult('已清除本机保存的配置', 'pending');
+  });
+
+  $('btnTest').addEventListener('click', testConnection);
+
+  // 上传
+  $('btnPick').addEventListener('click', () => $('fileInput').click());
+  $('fileInput').addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (f) runOCR(f);
+  });
+  $('dropZone').addEventListener('click', (e) => {
+    if (e.target.closest('button')) return;
+    $('fileInput').click();
+  });
+  ['dragenter', 'dragover'].forEach((t) => {
+    $('dropZone').addEventListener(t, (e) => { e.preventDefault(); $('dropZone').classList.add('dragging'); });
+  });
+  ['dragleave', 'drop'].forEach((t) => {
+    $('dropZone').addEventListener(t, (e) => { e.preventDefault(); $('dropZone').classList.remove('dragging'); });
+  });
+  $('dropZone').addEventListener('drop', (e) => {
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f && /^image\//.test(f.type)) runOCR(f);
+    else toast('请拖入图片文件');
+  });
+  document.addEventListener('paste', (e) => {
+    const items = e.clipboardData && e.clipboardData.items;
+    if (!items) return;
+    for (const it of items) {
+      if (it.type && it.type.indexOf('image/') === 0) {
+        const f = it.getAsFile();
+        if (f) { runOCR(f); break; }
+      }
+    }
+  });
+
+  // 阅读区操作
+  $('btnReset').addEventListener('click', resetToUpload);
+  $('btnRetryUpload').addEventListener('click', resetToUpload);
+  $('btnCopy').addEventListener('click', async () => {
+    const text = state.paras.map((p) => p.text.replace(/\n/g, ' ').replace(/ {2,}/g, ' ')).join('\n\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      toast('全文已复制');
+    } catch (e) {
+      toast('复制失败，请手动选择文字');
+    }
+  });
+  document.querySelectorAll('.seg-btn').forEach((b) => {
+    b.addEventListener('click', () => {
+      if (state.view === b.dataset.view) return;
+      state.view = b.dataset.view;
+      document.querySelectorAll('.seg-btn').forEach((x) => x.classList.toggle('is-on', x === b));
+      if (state.paras.length) renderText();
+    });
+  });
+
+  // 面板
+  $('pClose').addEventListener('click', closePanel);
+  $('panelGrip').addEventListener('click', closePanel);
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (!$('settingsMask').hidden) closeSettings();
+    else if (!$('panel').hidden) closePanel();
+  });
+
+  // 示例文本（方便没图片时测试点击流程）
+  $('btnDemo').addEventListener('click', () => {
+    const raw = [
+      'Most learners don\u2019t fail at English because the language is too hard. They fail because the material they read is boring, and boredom is a well-known killer of habit. If a text doesn\u2019t make you curious about the next sentence, you will quietly stop reading it.',
+      'Pick something slightly above your level \u2014 a news story about a city you have visited, e.g. a report on housing in Seoul, or a review of a film you already love. Coverage of the U.S. election is fine too, as long as the headlines still make you want to click.',
+      'Keep a small notebook of words you meet twice. The first meeting is an accident; the second is a signal. Words that keep coming back are the ones your future self will actually use.'
+    ];
+    const paras = raw.map((chunk) => ({ lines: [{ text: chunk, bbox: null }] }));
+    buildModel(paras);
+    renderText();
+    $('uploadStage').hidden = true;
+    $('readStage').hidden = false;
+    ocrUI.card().hidden = true;
+    $('readbar').hidden = false;
+    $('readTip').hidden = false;
+    $('textContent').hidden = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* =========================================================
+     10. 初始化
+     ========================================================= */
+  refreshCfgPill();
+
+})();
+</script>
+</body>
+</html>
